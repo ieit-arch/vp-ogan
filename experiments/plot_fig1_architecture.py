@@ -704,7 +704,6 @@ def plot_figure_1(out_paths: list[Path]) -> None:
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     out_paths = [
-        root / "paper" / "overleaf_source" / "fig1_vp_ogan_architecture.pdf",
         root / "figures" / "fig1_vp_ogan_architecture.pdf",
         root / "figures" / "fig1_vp_ogan_architecture.png",
     ]
