@@ -1,0 +1,38 @@
+dataset:
+  name: grid_5x5_2d
+  std: 0.025
+
+latent:
+  dim: 4
+  distribution: normal
+
+generator:
+  optical_dim: 32
+  output_dim: 2
+  layers: 4
+  mesh_type: clements
+  num_mzi_layers: 32
+  input_scale_init: 7.0
+  vp_scale_trainable: true
+  max_log_scale: 2.5
+  bias_trainable: true
+  bias_max: 2.0
+  final_vp: true
+  final_bias: true
+  final_activation: false
+  readout_mode: intensity
+  output_activation: none
+
+discriminator:
+  hidden_dim: 128
+  negative_slope: 0.01
+
+training:
+  batch_size: 256
+  steps: 5000
+  lr: 4.0e-4
+  lr_decay_milestones: [0.55, 0.80]
+  lr_decay_gamma: 0.5
+  beta1: 0.5
+  beta2: 0.999
+  seed: 42
