@@ -1,39 +1,29 @@
-[project]
-name = "ogan"
-version = "0.1.0"
-description = "Optical Generative Adversarial Network experiments"
-requires-python = ">=3.12"
-dependencies = [
-    "torch>=2.2.0",
-    "torchvision>=0.17.0",
-    "matplotlib>=3.8.0",
-    "numpy>=1.26.0",
-    "scikit-learn>=1.4.0",
-    "pandas>=2.2.0",
-    "jupyterlab>=4.1.0",
-    "pytest>=8.0.0",
-    "pyyaml>=6.0.0",
-    "neurophox",
-]
-
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = []
+[project]
+name = "vp-ogan"
+version = "0.1.0"
+description = "Volume-Preserving Optical Generative Adversarial Networks (VP-OGAN)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0",
+    "pyyaml>=6.0.0",
+]
 
-[tool.uv]
-package = false
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
 
-[tool.uv.sources]
-neurophox = { path = "./neurophox", editable = true }
+[tool.setuptools.packages.find]
+include = ["vp_ogan*"]
 
-[tool.pixi.workspace]
-channels = ["conda-forge"]
-platforms = ["osx-64"]
-
-[tool.pixi.pypi-dependencies]
-ogan = { path = ".", editable = true }
-
-[tool.pixi.tasks]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
