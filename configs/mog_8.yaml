@@ -1,19 +1,18 @@
 dataset:
-  name: mnist_8x8
-  data_dir: data
-  image_size: 8
+  name: eight_gaussian_ring_2d
+  std: 0.03
 
 latent:
   dim: 4
   distribution: normal
 
 generator:
-  optical_dim: 128
-  output_dim: 64
-  layers: 3
+  optical_dim: 32
+  output_dim: 2
+  layers: 4
   mesh_type: clements
-  num_mzi_layers: 128
-  input_scale_init: 8.0
+  num_mzi_layers: 32
+  input_scale_init: 7.0
   vp_scale_trainable: true
   max_log_scale: 2.5
   bias_trainable: true
@@ -21,22 +20,19 @@ generator:
   final_vp: true
   final_bias: true
   final_activation: false
-  readout_mode: balanced
-  output_activation: sigmoid
-  use_out_bias: true
-  out_bias_init: -1.5
+  readout_mode: intensity
+  output_activation: none
 
 discriminator:
-  hidden_dim: 128
+  hidden_dim: 64
   negative_slope: 0.01
 
 training:
   batch_size: 64
   steps: 5000
-  lr: 8.0e-4
-  lr_decay_milestones: [0.60, 0.85]
+  lr: 2.0e-4
+  lr_decay_milestones: [0.55, 0.80]
   lr_decay_gamma: 0.5
   beta1: 0.5
   beta2: 0.999
-  instance_noise_std: 0.05
   seed: 42
