@@ -1,0 +1,39 @@
+[project]
+name = "ogan"
+version = "0.1.0"
+description = "Optical Generative Adversarial Network experiments"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.4.0",
+    "pandas>=2.2.0",
+    "jupyterlab>=4.1.0",
+    "pytest>=8.0.0",
+    "pyyaml>=6.0.0",
+    "neurophox",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+neurophox = { path = "./neurophox", editable = true }
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-64"]
+
+[tool.pixi.pypi-dependencies]
+ogan = { path = ".", editable = true }
+
+[tool.pixi.tasks]
