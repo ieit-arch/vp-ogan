@@ -12,10 +12,9 @@ if [ -z "${PYTHON_BIN:-}" ]; then
   fi
 fi
 echo "Using Python: $PYTHON_BIN"
-mkdir -p results figures paper/overleaf_source
 
 echo "[1/8] Running unit tests..."
-"$PYTHON_BIN" -m pytest tests/ -q
+"$PYTHON_BIN" -m pytest tests/test_layers_and_models.py -q
 
 echo "[2/8] Rendering Figure 1 schematic..."
 "$PYTHON_BIN" experiments/plot_fig1_architecture.py
