@@ -71,7 +71,7 @@ cd vp-ogan
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install numpy matplotlib pyyaml pillow pytest
+pip install numpy matplotlib pyyaml pillow pytest scipy
 ```
 
 Verify the installation with the unit tests:
